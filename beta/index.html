@@ -178,13 +178,13 @@ async function api(data){
 }
 function safeCode(err){return String(err?.code||err?.message||'NETWORK').match(/^[a-zA-Z0-9_.-]{1,55}$/)?.[0]||'NETWORK'}
 function welcome(msg=''){
- popup('胖了个胖 · 公测',msg+'云端会记录匿名账号、对局操作、耗时和分享点击，用于公测统计与成绩核验。第三关昵称和成绩会在门店周榜公开，请勿使用真实姓名。公测不发奖。<br>本机试玩不上传数据。',[['参加云端公测',connect],['本机试玩',()=>{$('state').textContent='本机试玩 · 不上传'}]])
+ popup('胖了个胖 · 公测 1.1',msg+'云端会记录匿名账号、对局操作、耗时和分享点击，用于公测统计与成绩核验。第三关昵称和成绩会在门店周榜公开，请勿使用真实姓名。公测不发奖。<br>本机试玩不上传数据。',[['参加云端公测',connect],['本机试玩',()=>{$('state').textContent='本机试玩 · 不上传'}]])
 }
 async function connect(){
  popup('正在连接','正在登录腾讯云…',[])
  try{
  if(!window.cloudbase)await limitTime(new Promise((ok,no)=>{const el=document.createElement('script');el.src='https://static.cloudbase.net/cloudbase-js-sdk/3.11.3/cloudbase.full.js';el.onload=ok;el.onerror=()=>no(Error('SDK_LOAD'));document.head.append(el)}))
- appCloud??=window.cloudbase.init({env:'free12-d4gok3knw2e3ace8',region:'ap-shanghai'})
+ appCloud??=window.cloudbase.init({env:'free12-d4gok3knw2e3acec8',region:'ap-shanghai'})
  const auth=appCloud.auth
  const session=await limitTime(auth.getSession())
  if(!session.data?.session){
